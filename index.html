@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="red">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevCircle: a GDG-inspired developer community</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2060%22%3E%3Crect%20x%3D%222%22%20y%3D%2240%22%20width%3D%2244%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%230055BF%22%20stroke%3D%22%231b1b1b%22%20stroke-width%3D%223%22/%3E%3Crect%20x%3D%224%22%20y%3D%2234%22%20width%3D%229%22%20height%3D%226%22%20rx%3D%222%22%20fill%3D%22%230055BF%22%20stroke%3D%22%231b1b1b%22%20stroke-width%3D%223%22/%3E%3Crect%20x%3D%2214%22%20y%3D%2224%22%20width%3D%2244%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23D01012%22%20stroke%3D%22%231b1b1b%22%20stroke-width%3D%223%22/%3E%3Crect%20x%3D%2250%22%20y%3D%2218%22%20width%3D%227%22%20height%3D%226%22%20rx%3D%222%22%20fill%3D%22%23D01012%22%20stroke%3D%22%231b1b1b%22%20stroke-width%3D%223%22/%3E%3Crect%20x%3D%226%22%20y%3D%228%22%20width%3D%2244%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23FFD500%22%20stroke%3D%22%231b1b1b%22%20stroke-width%3D%223%22/%3E%3Crect%20x%3D%2210%22%20y%3D%222%22%20width%3D%2211%22%20height%3D%226%22%20rx%3D%222%22%20fill%3D%22%23FFD500%22%20stroke%3D%22%231b1b1b%22%20stroke-width%3D%223%22/%3E%3Crect%20x%3D%2231%22%20y%3D%222%22%20width%3D%2211%22%20height%3D%226%22%20rx%3D%222%22%20fill%3D%22%23FFD500%22%20stroke%3D%22%231b1b1b%22%20stroke-width%3D%223%22/%3E%3C/svg%3E">
+<meta name="description" content="DevCircle is a student developer community that runs workshops, builds projects together and hosts events. Join us.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== Tokens ===== */
+:root{--blue:#0055BF;--red:#D01012;--yellow:#FFD500;--green:#237841;
+--bg:#fff;--surface:#f3f6fb;--card:#fff;--text:#1f2328;--muted:#575f6b;--line:#d9dee7;
+--accent:#1a73e8;--at:#1a73e8;--on:#fff;--h:68px;
+--head:"Fredoka","Trebuchet MS",system-ui,sans-serif;--body:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+[data-theme=dark]{--bg:#0e1116;--surface:#151a22;--card:#1a202a;--text:#e9ecf1;--muted:#a5adba;--line:#2c3441;--at:#8ab4f8}
+[data-accent=red]{--accent:#d93025;--at:#d93025}
+[data-accent=green]{--accent:#188038;--at:#188038}
+[data-accent=yellow]{--accent:#fbbc04;--at:#9a5700;--on:#1f2328}
+[data-theme=dark][data-accent=red]{--at:#f28b82}
+[data-theme=dark][data-accent=green]{--at:#81c995}
+[data-theme=dark][data-accent=yellow]{--at:#fdd663}
+/* ===== Base ===== */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--h)}
+body{margin:0;font:400 1.0625rem/1.65 var(--body);background:var(--bg);color:var(--text);overflow-x:clip}
+h1,h2,h3{font-family:var(--head);line-height:1.15;margin:0 0 .6rem;letter-spacing:-.01em}
+h1{font-size:clamp(2.4rem,6vw,4.2rem)}h2{font-size:clamp(1.8rem,4vw,2.6rem)}h3{font-size:1.25rem}
+p{margin:0 0 1rem;max-width:62ch}
+img,svg{max-width:100%;display:block}
+a{color:var(--at)}
+.wrap{width:min(1120px,100% - 2rem);margin-inline:auto}
+section{padding:clamp(3.5rem,8vw,6rem) 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:1rem;top:-4rem;background:var(--accent);color:var(--on);padding:.6rem 1rem;border-radius:8px;z-index:100}
+.skip:focus{top:.75rem}
+:focus-visible{outline:3px solid var(--at);outline-offset:3px}
+.btn{font:700 1rem var(--body);padding:.75rem 1.4rem;border-radius:999px;border:2px solid transparent;cursor:pointer;text-decoration:none;display:inline-block;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-p{background:var(--accent);color:var(--on)}
+.btn-o{border-color:var(--line);background:transparent;color:var(--text)}
+.btn-o:hover{border-color:var(--text)}
+.btn-s{padding:.45rem 1rem;font-size:.9rem}
+.ibtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;display:grid;place-items:center;font-size:1.1rem}
+.ibtn i{width:16px;height:16px;border-radius:50%;background:var(--accent)}
+/* ===== Header ===== */
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:1rem;height:var(--h)}
+.brand{display:flex;align-items:center;gap:.6rem;font:700 1.2rem var(--head);color:var(--text);text-decoration:none}
+.brand small{display:block;font:400 .72rem var(--body);color:var(--muted);margin-top:-.2rem}
+.dots{display:grid;grid-template-columns:repeat(2,10px);gap:3px}
+.dots i{width:10px;height:10px;border-radius:50%}
+.dots i:nth-child(1){background:var(--blue);border-radius:50% 50% 50% 0}.dots i:nth-child(2){background:var(--red)}
+.dots i:nth-child(3){background:var(--yellow)}.dots i:nth-child(4){background:var(--green);border-radius:0 50% 50% 50%}
+#menu{display:flex;gap:.2rem;list-style:none;margin:0 auto;padding:0}
+#menu a{display:block;padding:.45rem .85rem;border-radius:999px;color:var(--muted);text-decoration:none;font-weight:500}
+#menu a:hover,#menu a.on{color:var(--text);background:var(--surface)}
+.tools{display:flex;gap:.5rem;align-items:center}
+#menuBtn,.m-only{display:none}
+@media(max-width:860px){
+#menuBtn{display:grid}
+#menu{display:none;position:absolute;top:var(--h);left:0;right:0;flex-direction:column;background:var(--bg);padding:.5rem 1rem 1rem;border-bottom:1px solid var(--line);margin:0}
+#menu.open{display:flex}.m-only{display:block}.tools .btn{display:none}.bar{justify-content:space-between}}
+/* ===== Hero ===== */
+.hero{position:relative;overflow:hidden;padding:clamp(3rem,9vw,6.5rem) 0 clamp(3rem,7vw,5rem)}
+#net{position:absolute;inset:0;width:100%;height:100%}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center}
+.cta-row{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.lead{font-size:1.2rem;color:var(--muted)}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}.hero svg{max-width:420px}}
+/* ===== Stats ===== */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);margin:0;padding:0;list-style:none}
+.stats li{padding:1.4rem 1rem;border-left:4px solid var(--c)}
+.stats b{display:block;font:700 2rem var(--head)}
+.stats span{color:var(--muted)}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}}
+/* ===== About ===== */
+.alt{background:var(--surface)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.mv{display:grid;gap:1.25rem}
+.mv div{border-left:4px solid var(--c);padding-left:1rem}
+.mv h3{margin-bottom:.2rem}.mv p{margin:0}
+.perks{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+.perks li{background:var(--card);border:1px solid var(--line);border-radius:6px 22px 6px 22px;padding:1.1rem 1.25rem}
+.perks h3{font-size:1.1rem;margin-bottom:.2rem}.perks p{margin:0;color:var(--muted)}
+@media(max-width:860px){.split{grid-template-columns:1fr;gap:2rem}}
+/* ===== Cards ===== */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.5rem 0}
+.chip{font:500 .95rem var(--body);padding:.4rem 1rem;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--accent);color:var(--on);border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:1.5rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px 6px 22px 6px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s;animation:pop .35s}
+.card:hover,.card:focus-within{transform:translateY(-4px);border-color:var(--at)}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.cb{padding:1.1rem 1.25rem 1.3rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.cb p{margin:0;color:var(--muted);font-size:1rem}.cb .meta{color:var(--text);font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.tag{font-size:.8rem;padding:.1rem .55rem;border-radius:4px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:auto;padding-top:.5rem}
+.empty{color:var(--muted)}
+@keyframes pop{from{opacity:0;transform:scale(.97)}}
+/* ===== Events ===== */
+.next{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;align-items:center;padding:1.25rem 1.5rem;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:6px 22px 6px 22px;margin:1.5rem 0 2rem}
+.next h3{margin:0}.next p{margin:0;color:var(--muted)}
+.timer{display:flex;gap:.75rem;margin:0}
+.timer div{text-align:center;min-width:3.4rem}.timer b{display:block;font:700 1.7rem var(--head)}.timer span{font-size:.8rem;color:var(--muted)}
+/* ===== Join / FAQ ===== */
+.join{background:var(--accent);color:var(--on);border-radius:6px 40px 6px 40px;padding:clamp(1.5rem,5vw,3.5rem);display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.join p{color:inherit}.join .btn-p{background:var(--on);color:var(--accent)}
+.join .btn-o{border-color:currentColor;color:inherit}
+@media(max-width:860px){.join{grid-template-columns:1fr}}
+.faq{margin-top:2rem;max-width:760px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;padding:1rem 0;font:700 1.1rem var(--head);list-style-position:outside}
+.faq p{color:var(--muted)}
+/* ===== Forms & dialog ===== */
+label{display:block;font-weight:500;margin:.8rem 0 .25rem}
+input,select{width:100%;font:inherit;padding:.65rem .8rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+.note{font-size:.9rem;opacity:.85;margin-top:.75rem}
+.status{min-height:1.5rem;font-weight:700;margin-top:.5rem}
+dialog{border:1px solid var(--line);border-radius:6px 24px 6px 24px;background:var(--card);color:var(--text);padding:1.5rem;width:min(540px,92vw);max-height:88vh;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog .x{float:right}
+pre{overflow-x:auto;background:#0e1116;color:#e9ecf1;padding:1rem;border-radius:10px;font-size:.88rem;line-height:1.5}
+/* ===== Footer ===== */
+footer{background:var(--surface);border-top:1px solid var(--line);padding:3rem 0 2rem}
+.fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:2rem}
+footer h3{font-size:1rem}footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+footer a{color:var(--text)}footer p{color:var(--muted)}
+.copy{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+@media(max-width:860px){.fgrid{grid-template-columns:1fr 1fr}}@media(max-width:520px){.fgrid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+/* ===== LEGO theme ===== */
+:root{--blue:#0055BF;--red:#D01012;--yellow:#FFD500;--green:#237841;--orange:#FE8A18;--ink:#1b1b1b;--sh:#1b1b1b;
+--bg:#fff;--surface:#FFF3A8;--card:#fff;--text:#1b1b1b;--muted:#4a4f57;--line:#1b1b1b;--stud:rgba(0,0,0,.09);--accent:#D01012;--at:#D01012;--on:#fff}
+[data-theme=dark]{--bg:#15171d;--surface:#1f2430;--card:#262c3a;--text:#f4f4f0;--muted:#c3c8d2;--line:#f4f4f0;--ink:#0a0b0f;--sh:#000;--stud:rgba(255,255,255,.07);--at:#ff8a8a}
+[data-accent=blue]{--accent:#0055BF;--at:#0055BF}[data-accent=green]{--accent:#237841;--at:#237841}
+[data-accent=yellow]{--accent:#FFD500;--at:#8a5a00;--on:#1b1b1b}
+[data-theme=dark][data-accent=blue]{--at:#7db3ff}[data-theme=dark][data-accent=green]{--at:#7fd99a}[data-theme=dark][data-accent=yellow]{--at:#FFD500}
+[hidden]{display:none!important}
+h1,h2,h3{font-weight:700}h1{text-shadow:3px 3px 0 var(--yellow)}
+.hero,.alt{background-image:radial-gradient(circle,var(--stud) 0 5px,transparent 6px);background-size:32px 32px;background-position:16px 16px}
+section+section{border-top:4px solid var(--ink)}
+header{--text:#1b1b1b;--muted:#33373d;--bg:#fff;--surface:#fff;--card:#fff;--ink:#1b1b1b;--line:#1b1b1b;background:var(--yellow);backdrop-filter:none;border-bottom:4px solid var(--ink)}
+.dots{grid-template-columns:repeat(2,14px);gap:3px;padding:3px;background:var(--red);border:3px solid var(--ink);border-radius:6px}
+.dots i:nth-child(n){width:14px;height:14px;border-radius:50%;background:var(--yellow)}
+.ibtn{border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink);background:#fff;color:#1b1b1b}
+.ibtn i{border:2px solid var(--ink)}
+.btn{border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);border-radius:10px;font-family:var(--head);font-weight:600;transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--ink)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn-o{background:#fff;color:#1b1b1b}.btn-s{box-shadow:0 4px 0 var(--ink)}
+.stats{border:0;gap:1rem}
+.stats li{background:var(--c);color:#fff;border:3px solid var(--ink);border-radius:10px;box-shadow:0 5px 0 var(--ink)}
+.stats li:nth-child(3){color:#1b1b1b}.stats span{color:inherit}
+.mv div{border-left-width:8px}
+.perks li,.labs li,.card,.next,.join{border:3px solid var(--ink);border-radius:12px;box-shadow:6px 6px 0 var(--sh)}
+.perks li{border-left:14px solid var(--c,var(--blue))}
+.perks li:nth-child(2){--c:var(--red)}.perks li:nth-child(3){--c:var(--green)}.perks li:nth-child(4){--c:var(--orange)}
+.card{position:relative;overflow:visible;margin-top:14px;--sc:var(--red)}
+.card:nth-child(4n+2){--sc:var(--blue)}.card:nth-child(4n+3){--sc:var(--yellow)}.card:nth-child(4n){--sc:var(--green)}
+.card::before{content:"";position:absolute;top:-14px;left:16px;right:16px;height:14px;background:radial-gradient(circle at 50% 100%,var(--sc) 0 9px,transparent 10px) 0 0/36px 14px repeat-x}
+.card img{border-radius:9px 9px 0 0;border-bottom:3px solid var(--ink)}
+.card:hover,.card:focus-within{transform:translate(-2px,-4px);box-shadow:8px 10px 0 var(--sh)}
+.tag{border:2px solid var(--ink);background:var(--yellow);color:#1b1b1b;border-radius:6px;font-weight:700}
+.chip{border:3px solid var(--ink);border-radius:10px;box-shadow:0 3px 0 var(--ink);background:#fff;color:#1b1b1b;font-family:var(--head);font-weight:600}
+.next{background:var(--card);border-left:14px solid var(--accent)}
+.timer div{background:var(--blue);color:#fff;border:3px solid var(--ink);border-radius:8px;padding:.3rem .5rem;box-shadow:0 4px 0 var(--ink)}.timer span{color:#fff}
+#ailab{--text:#1b1b1b;--muted:#4a4f57;--card:#fff;background-color:var(--blue);color:#fff;background-image:radial-gradient(circle,rgba(255,255,255,.12) 0 5px,transparent 6px);background-size:32px 32px;background-position:16px 16px}
+#ailab h2{text-shadow:3px 3px 0 var(--red)}
+.lab{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.75rem}
+.lab>*{background:#fff;color:#1b1b1b;border:3px solid var(--ink);border-radius:12px;box-shadow:6px 6px 0 var(--sh);padding:1.25rem}
+.lab-form .btn{margin-top:1rem}.lab-out ol{padding-left:1.2rem;margin:0}.lab-out p{color:#4a4f57}
+.labs{list-style:none;padding:0;margin:2rem 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem}
+.labs li{background:#fff;color:#1b1b1b;padding:1.1rem 1.25rem}.labs h3{font-size:1.1rem}.labs p{margin:0;color:#4a4f57}
+@media(max-width:860px){.lab{grid-template-columns:1fr}}
+.join{border-width:4px;box-shadow:8px 8px 0 var(--sh)}.join .btn-o{background:transparent;color:inherit;border-color:currentColor;box-shadow:0 5px 0 currentColor}
+.faq details{border:3px solid var(--ink);border-radius:10px;margin-bottom:.75rem;background:var(--card);padding:0 1rem}
+input,select{border:3px solid var(--ink);border-radius:8px;background:#fff;color:#1b1b1b}
+dialog{border:4px solid var(--ink);border-radius:14px;box-shadow:8px 8px 0 var(--sh)}
+footer{--text:#fff;--muted:#e6eeff;background:var(--blue);color:#fff;border-top:4px solid var(--ink)}
+@media(max-width:860px){#menu{border-bottom:4px solid var(--ink)}}
+
+/* ===== Logo, Brick Bot, Brick Quest ===== */
+.logo{width:48px;height:45px;flex:none;transition:transform .2s}
+.brand:hover .logo{transform:rotate(-8deg) scale(1.06)}
+.wm{display:flex;flex-direction:column;line-height:1}
+.wt{font-size:1.6rem;text-shadow:2px 2px 0 #fff}.wt b{color:var(--red);font-weight:700}
+.wm small{margin-top:.2rem;font-weight:700;letter-spacing:.04em}
+footer .logo{width:40px;height:38px}
+@media(max-width:420px){.wt{font-size:1.25rem}.wm small{display:none}.logo{width:40px;height:38px}}
+.bot-btn{position:fixed;right:1rem;bottom:1rem;z-index:80;display:flex;align-items:center;gap:.5rem;padding:.4rem 1rem .4rem .6rem;font:600 1rem var(--head);background:var(--yellow);color:#1b1b1b;border:3px solid var(--ink);border-radius:999px;box-shadow:0 5px 0 var(--ink);cursor:pointer;transition:transform .1s}
+.bot-btn:hover{transform:translateY(-3px)}.bot-btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+@media(max-width:520px){.bot-btn span{display:none}.bot-btn{padding:.4rem}}
+.bot{--text:#1b1b1b;--muted:#4a4f57;--card:#fff;--line:#1b1b1b;--ink:#1b1b1b;--sh:#1b1b1b;position:fixed;right:1rem;bottom:5.2rem;z-index:80;width:min(380px,calc(100vw - 2rem));max-height:min(620px,calc(100dvh - 6.5rem));display:flex;flex-direction:column;background:#fff;color:#1b1b1b;border:4px solid var(--ink);border-radius:14px;box-shadow:8px 8px 0 var(--sh);overflow:hidden}
+.bot-h{display:flex;justify-content:space-between;align-items:center;padding:.5rem .8rem;background:var(--yellow);border-bottom:3px solid var(--ink);font-family:var(--head);font-size:1.15rem}
+.bot-tabs,.bot-chips{display:flex;flex-wrap:wrap;gap:.4rem;padding:.6rem .8rem 0}
+.bot-chips .chip,.bot-tabs .chip{font-size:.88rem;padding:.25rem .7rem}
+.bot-log{flex:1;overflow:auto;padding:.8rem;display:flex;flex-direction:column;gap:.6rem;min-height:130px}
+.msg{max-width:90%;padding:.5rem .8rem;border:3px solid var(--ink);border-radius:12px;font-size:.98rem;line-height:1.45;white-space:pre-wrap}
+.msg.b{background:#E3EEFF;align-self:flex-start}.msg.u{background:var(--yellow);align-self:flex-end}
+.msg .btn{display:block;margin-top:.5rem}
+.bot-f{display:flex;gap:.5rem;padding:.6rem .8rem}.bot-f input{flex:1;min-width:0}
+.bot .note{margin:0;padding:0 .8rem .6rem}
+#quest{--text:#1b1b1b;--muted:#4a4f57;--card:#fff;background-color:var(--green);color:#fff;background-image:radial-gradient(circle,rgba(255,255,255,.14) 0 5px,transparent 6px);background-size:32px 32px;background-position:16px 16px}
+#quest h2{text-shadow:3px 3px 0 var(--blue)}
+.qg{display:grid;grid-template-columns:1.5fr .7fr;gap:1.5rem;margin-top:1.75rem}
+.qg>*{background:#fff;color:#1b1b1b;border:3px solid var(--ink);border-radius:12px;box-shadow:6px 6px 0 var(--sh);padding:1.25rem}
+.rd{font-weight:700;color:var(--blue);margin-bottom:.3rem}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:1rem}
+.opt{font:600 1.05rem var(--head);min-height:84px;padding:.9rem 1rem;text-align:left;color:#fff;background:var(--blue);border:3px solid var(--ink);border-radius:10px;box-shadow:0 5px 0 var(--ink);cursor:pointer;transition:transform .08s}
+.opt:nth-child(2){background:var(--red)}.opt:nth-child(3){background:var(--yellow);color:#1b1b1b}.opt:nth-child(4){background:var(--green)}
+.opt:hover{transform:translateY(-3px)}.opt:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.bar-r{display:flex;gap:.75rem;align-items:center;margin:.3rem 0}.bar-r>span:first-child{width:4.5rem;font-weight:700}
+.blks i{display:inline-block;width:26px;height:16px;border:2px solid var(--ink);border-radius:4px;margin-right:4px}
+.tower{display:flex;flex-direction:column-reverse;align-items:center;gap:14px;min-height:300px;padding-top:10px}
+.tower:empty::after{content:"Pick a brick to start building.";color:#4a4f57;margin:auto;text-align:center}
+.tb{position:relative;width:150px;height:34px;display:grid;place-items:center;font:700 .95rem var(--head);border:3px solid var(--ink);border-radius:6px;animation:drop .35s}
+.tb::before,.tb::after{content:"";position:absolute;top:-11px;width:22px;height:8px;background:inherit;border:3px solid var(--ink);border-bottom:0;border-radius:6px 6px 0 0}
+.tb::before{left:20px}.tb::after{right:20px}
+@keyframes drop{from{transform:translateY(-40px);opacity:0}}
+@media(max-width:860px){.qg{grid-template-columns:1fr}.opts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<div class="wrap bar">
+<a class="brand" href="#home" aria-label="DevCircle home"><svg class="logo" viewBox="0 0 64 60" aria-hidden="true"><rect x="2" y="40" width="44" height="16" rx="4" fill="#0055BF" stroke="#1b1b1b" stroke-width="3"/><rect x="4" y="34" width="9" height="6" rx="2" fill="#0055BF" stroke="#1b1b1b" stroke-width="3"/><rect x="14" y="24" width="44" height="16" rx="4" fill="#D01012" stroke="#1b1b1b" stroke-width="3"/><rect x="50" y="18" width="7" height="6" rx="2" fill="#D01012" stroke="#1b1b1b" stroke-width="3"/><rect x="6" y="8" width="44" height="16" rx="4" fill="#FFD500" stroke="#1b1b1b" stroke-width="3"/><rect x="10" y="2" width="11" height="6" rx="2" fill="#FFD500" stroke="#1b1b1b" stroke-width="3"/><rect x="31" y="2" width="11" height="6" rx="2" fill="#FFD500" stroke="#1b1b1b" stroke-width="3"/></svg><span class="wm"><span class="wt"><b>Dev</b>Circle</span><small>build together</small></span></a>
+<nav aria-label="Main">
+<ul id="menu">
+<li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#ailab">AI Lab</a></li><li><a href="#events">Events</a></li><li><a href="#quest">Play</a></li><li><a href="#contact">Contact</a></li>
+<li class="m-only"><a href="#join">Join Community</a></li>
+</ul>
+</nav>
+<div class="tools">
+<button class="ibtn" id="accentBtn" type="button" aria-label="Change accent colour" title="Change accent colour"><i></i></button>
+<button class="ibtn" id="themeBtn" type="button" aria-pressed="false" aria-label="Switch to dark mode" title="Toggle dark mode">&#9790;</button>
+<a class="btn btn-p btn-s" href="#join">Join Community</a>
+<button class="ibtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">&#9776;</button>
+</div>
+</div>
+</header>
+
+<main id="main">
+<section class="hero" id="home" style="padding-bottom:0">
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="wrap hero-grid">
+<div>
+<h1>Learn it. Build it. Ship it together.</h1>
+<p class="lead">DevCircle is a student developer community. We run hands-on workshops, build open projects in small teams and host events where beginners and experienced builders learn side by side.</p>
+<div class="cta-row"><a class="btn btn-p" href="#join">Join the Community</a><a class="btn btn-o" href="#events">Explore Events</a></div>
+</div>
+<svg viewBox="0 0 460 380" role="img" aria-label="Illustration of a code editor window linked to four community member nodes in blue, green, yellow and red">
+<g stroke="var(--line)" stroke-width="3" fill="none"><path d="M110 235L65 310M200 245L190 335M290 245L300 335M360 235L400 310"/></g>
+<rect x="30" y="20" width="400" height="225" rx="22" fill="var(--card)" stroke="var(--line)" stroke-width="3"/>
+<circle cx="62" cy="50" r="7" fill="#D01012"/><circle cx="84" cy="50" r="7" fill="#FFD500"/><circle cx="106" cy="50" r="7" fill="#237841"/>
+<g><rect x="60" y="88" width="120" height="12" rx="6" fill="#0055BF"/><rect x="196" y="88" width="90" height="12" rx="6" fill="var(--line)"/>
+<rect x="84" y="118" width="80" height="12" rx="6" fill="#237841"/><rect x="178" y="118" width="150" height="12" rx="6" fill="var(--line)"/>
+<rect x="84" y="148" width="130" height="12" rx="6" fill="var(--line)"/><rect x="228" y="148" width="70" height="12" rx="6" fill="#FFD500"/>
+<rect x="60" y="178" width="60" height="12" rx="6" fill="#D01012"/><rect x="132" y="178" width="110" height="12" rx="6" fill="var(--line)"/></g>
+<circle cx="65" cy="318" r="28" fill="#0055BF"/><circle cx="190" cy="342" r="24" fill="#237841"/><circle cx="300" cy="342" r="24" fill="#FFD500"/><circle cx="400" cy="318" r="28" fill="#D01012"/>
+</svg>
+</div>
+<div class="wrap" style="margin-top:3.5rem">
+<ul class="stats" aria-label="Community numbers">
+<li style="--c:var(--blue)"><b data-n="1200">1,200</b><span>members</span></li>
+<li style="--c:var(--red)"><b data-n="48">48</b><span>workshops hosted</span></li>
+<li style="--c:var(--yellow)"><b data-n="36">36</b><span>member projects</span></li>
+<li style="--c:var(--green)"><b data-n="310">310</b><span>open-source contributions</span></li>
+</ul>
+</div>
+</section>
+
+<section id="about" class="alt">
+<div class="wrap split">
+<div>
+<h2>A friendly place to grow as a developer</h2>
+<p>We started as a group of classmates sharing notes. Today DevCircle is an open community where anyone who likes building software can learn, teach and make things with others.</p>
+<div class="mv">
+<div style="--c:var(--blue)"><h3>Mission</h3><p>Make practical tech skills accessible through hands-on learning and peer support.</p></div>
+<div style="--c:var(--green)"><h3>Vision</h3><p>A campus where every student can turn an idea into a shipped project.</p></div>
+</div>
+</div>
+<div>
+<h2 style="font-size:1.5rem">Why join</h2>
+<ul class="perks">
+<li><h3>Learn by building</h3><p>Weekly workshops on web, mobile, cloud and AI, always with code on your own laptop.</p></li>
+<li><h3>Find a mentor</h3><p>Get feedback from seniors and industry volunteers on your projects and career questions.</p></li>
+<li><h3>Join real project teams</h3><p>Pick up an open project, ship features and put the work on your portfolio.</p></li>
+<li><h3>Meet your people</h3><p>Hack nights, study jams and meetups make it easy to find collaborators.</p></li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="projects">
+<div class="wrap">
+<h2>Projects built by our members</h2>
+<p>Every project is open for new contributors. Filter by area and inspect the tech behind each one.</p>
+<div class="filters" role="group" aria-label="Filter projects by category"></div>
+<div class="grid" id="projGrid"><noscript>Enable JavaScript to view projects.</noscript></div>
+<p class="empty" id="noProj" hidden>No projects in this category yet. Pitch one in the join form below.</p>
+</div>
+</section>
+
+<section id="ailab">
+<div class="wrap">
+<h2>AI Lab</h2>
+<p>Our hands-on corner for machine learning and generative AI. Snap three bricks together to get a starter project idea, then bring it to the next lab night.</p>
+<div class="lab">
+<form class="lab-form" id="labForm" aria-label="AI project idea builder">
+<label for="lDom">Problem area</label><select id="lDom"></select>
+<label for="lTool">AI tool</label><select id="lTool"></select>
+<label for="lAud">Who is it for?</label><select id="lAud"></select>
+<button class="btn btn-p" type="submit">Snap an idea</button>
+</form>
+<div class="lab-out" id="labOut" role="status" aria-live="polite"><h3>Your idea appears here</h3><p>Pick your bricks and press Snap an idea.</p></div>
+</div>
+<ul class="labs">
+<li><h3>Lab night</h3><p>Weekly build session with notebooks, the Gemini API and mentors on hand.</p></li>
+<li><h3>Model playground</h3><p>Free Colab notebooks you can run with no setup, from image models to chatbots.</p></li>
+<li><h3>Ship-it sprint</h3><p>Turn an idea into a working demo in two weeks, with a team and a check-in each week.</p></li>
+</ul>
+</div>
+</section>
+
+<section id="events" class="alt">
+<div class="wrap">
+<h2>Events you can join</h2>
+<p>All sessions are free for members and open to beginners.</p>
+<div class="next" id="next" hidden></div>
+<div class="grid" id="evGrid"><noscript>Enable JavaScript to view events.</noscript></div>
+</div>
+</section>
+
+<section id="quest">
+<div class="wrap">
+<h2>Brick Quest</h2>
+<p>A two-minute game to find your field. Pick the brick you would rather build with in each round. Your tower grows with every pick, and your field appears at the end.</p>
+<div class="qg">
+<div id="qMain"></div>
+<div><h3>Your tower</h3><div class="tower" id="tower" role="img" aria-label="Your tower is empty"></div></div>
+</div>
+</div>
+</section>
+
+<section id="join">
+<div class="wrap">
+<div class="join">
+<div>
+<h2>Come build with us</h2>
+<p>Join the community to get workshop invites, find a project team and meet people who like the same things you do. It takes a minute and costs nothing.</p>
+<div class="cta-row"><a class="btn btn-p" href="#events">Attend an event</a><a class="btn btn-o" href="#contact">Follow us</a></div>
+</div>
+<form class="demo" aria-label="Join the community">
+<label for="jn">Your name</label><input id="jn" name="name" required autocomplete="name">
+<label for="je">Email</label><input id="je" name="email" type="email" required autocomplete="email">
+<label for="ji">What do you want to learn?</label>
+<select id="ji"><option>Web</option><option>Mobile</option><option>Cloud</option><option>AI</option></select>
+<p class="note">Demo form: nothing is sent or stored.</p>
+<button class="btn btn-p" type="submit">Join Community</button>
+<p class="status" role="status"></p>
+</form>
+</div>
+<div class="faq">
+<h2 style="font-size:1.6rem">Questions first-timers ask</h2>
+<details><summary>Do I need coding experience?</summary><p>No. Every workshop has a beginner track and an extension task for people who want more.</p></details>
+<details><summary>Is it free?</summary><p>Yes. Membership and all regular events are free.</p></details>
+<details><summary>Can I propose a project or a talk?</summary><p>Yes. Mention it in the join form and a team lead will reach out.</p></details>
+<details><summary>Is DevCircle an official Google group?</summary><p>No. DevCircle is an independent community inspired by Google Developer Groups.</p></details>
+</div>
+</div>
+</section>
+</main>
+
+<footer id="contact">
+<div class="wrap">
+<div class="fgrid">
+<div><a class="brand" href="#home"><svg class="logo" viewBox="0 0 64 60" aria-hidden="true"><rect x="2" y="40" width="44" height="16" rx="4" fill="#0055BF" stroke="#1b1b1b" stroke-width="3"/><rect x="4" y="34" width="9" height="6" rx="2" fill="#0055BF" stroke="#1b1b1b" stroke-width="3"/><rect x="14" y="24" width="44" height="16" rx="4" fill="#D01012" stroke="#1b1b1b" stroke-width="3"/><rect x="50" y="18" width="7" height="6" rx="2" fill="#D01012" stroke="#1b1b1b" stroke-width="3"/><rect x="6" y="8" width="44" height="16" rx="4" fill="#FFD500" stroke="#1b1b1b" stroke-width="3"/><rect x="10" y="2" width="11" height="6" rx="2" fill="#FFD500" stroke="#1b1b1b" stroke-width="3"/><rect x="31" y="2" width="11" height="6" rx="2" fill="#FFD500" stroke="#1b1b1b" stroke-width="3"/></svg>DevCircle</a><p style="margin-top:.75rem">An independent student developer community inspired by Google Developer Groups. Workshops, projects and events for builders at every level.</p></div>
+<div><h3>Quick links</h3><ul><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#events">Events</a></li><li><a href="#join">Join Community</a></li></ul></div>
+<div><h3>Follow</h3><ul>
+<li><a href="https://github.com" target="_blank" rel="noopener">GitHub<span class="sr"> (opens in new tab)</span></a></li>
+<li><a href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in new tab)</span></a></li>
+<li><a href="https://www.youtube.com" target="_blank" rel="noopener">YouTube<span class="sr"> (opens in new tab)</span></a></li></ul></div>
+<div><h3>Contact (demo)</h3><p>hello@devcircle.example<br>+00 000 000 0000<br>Innovation Lab, Main Campus</p><p style="font-size:.9rem">Placeholder details for this demo. Not monitored.</p></div>
+</div>
+<p class="copy">&copy; 2026 DevCircle. Demo site: forms do not send data.</p>
+</div>
+</footer>
+
+<button id="botBtn" class="bot-btn" type="button" aria-expanded="false" aria-controls="bot"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><rect x="9" y="3" width="8" height="6" rx="2" fill="#FFD500" stroke="#1b1b1b" stroke-width="2.5"/><rect x="23" y="3" width="8" height="6" rx="2" fill="#FFD500" stroke="#1b1b1b" stroke-width="2.5"/><rect x="4" y="9" width="32" height="27" rx="7" fill="#0055BF" stroke="#1b1b1b" stroke-width="3"/><circle cx="14" cy="21" r="5" fill="#fff"/><circle cx="26" cy="21" r="5" fill="#fff"/><circle cx="15" cy="22" r="2.2" fill="#1b1b1b"/><circle cx="27" cy="22" r="2.2" fill="#1b1b1b"/><path d="M13 30q7 5 14 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span>Ask Brick Bot</span></button>
+<div id="bot" class="bot" role="dialog" aria-label="Brick Bot assistant" hidden>
+<div class="bot-h"><strong>Brick Bot</strong><button class="ibtn" type="button" id="botX" aria-label="Close assistant">&#10005;</button></div>
+<div class="bot-tabs" id="botTabs" role="group" aria-label="Choose a helper"></div>
+<div class="bot-log" id="botLog" role="log" aria-live="polite"></div>
+<div class="bot-chips" id="botChips"></div>
+<form class="bot-f" id="botF"><label class="sr" for="botIn">Ask a question</label><input id="botIn" autocomplete="off" placeholder="Ask about events, a bug, a field..."><button class="btn btn-p btn-s" type="submit">Send</button></form>
+<p class="note">Rule-based demo helper. It runs in your browser and sends nothing.</p>
+</div>
+
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+
+<script type="module">
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
+
+/* ---------- Theme + accent ---------- */
+const accents=['blue','red','yellow','green'];
+root.dataset.theme=store.get('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+root.dataset.accent=accents.includes(store.get('accent'))?store.get('accent'):'red';
+function paintTools(){const d=root.dataset.theme==='dark';
+ $('#themeBtn').innerHTML=d?'&#9728;':'&#9790;';$('#themeBtn').setAttribute('aria-pressed',d);
+ $('#themeBtn').setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');
+ $('#accentBtn').setAttribute('aria-label','Accent colour: '+root.dataset.accent+'. Change accent colour');}
+$('#themeBtn').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';store.set('theme',root.dataset.theme);paintTools()};
+$('#accentBtn').onclick=()=>{root.dataset.accent=accents[(accents.indexOf(root.dataset.accent)+1)%4];store.set('accent',root.dataset.accent);paintTools()};
+paintTools();
+
+/* ---------- Mobile menu + active link ---------- */
+const menu=$('#menu'),mbtn=$('#menuBtn');
+const setMenu=o=>{menu.classList.toggle('open',o);mbtn.setAttribute('aria-expanded',o);mbtn.innerHTML=o?'&#10005;':'&#9776;';mbtn.setAttribute('aria-label',o?'Close menu':'Open menu')};
+mbtn.onclick=()=>setMenu(!menu.classList.contains('open'));
+menu.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){setMenu(false);mbtn.focus()}});
+addEventListener('click',e=>{if(!e.target.closest('header'))setMenu(false)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('#menu a').forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+['home','about','projects','ailab','events','quest','contact'].forEach(id=>io.observe($('#'+id)));
+
+/* ---------- Generated SVG artwork (original, no external images) ---------- */
+const art=(a,b,g)=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><rect width="640" height="360" fill="${a}"/><g fill="#000" opacity=".12">${[...Array(32)].map((_,i)=>`<circle cx="${40+(i%8)*80}" cy="${40+Math.floor(i/8)*80}" r="22"/>`).join('')}</g>${[0,1,2,3].map(i=>`<rect x="${150+i*95}" y="58" width="56" height="30" rx="9" fill="${b}" stroke="#1b1b1b" stroke-width="8"/>`).join('')}<rect x="110" y="80" width="420" height="200" rx="14" fill="${b}" stroke="#1b1b1b" stroke-width="8"/><text x="320" y="200" font-family="Arial,sans-serif" font-size="72" font-weight="700" fill="#fff" text-anchor="middle">${g}</text></svg>`);
+const pal={Web:['#FFD500','#0055BF','&lt;/&gt;'],Mobile:['#FE8A18','#237841','App'],AI:['#0055BF','#D01012','AI'],Cloud:['#237841','#0055BF','Cloud']};
+
+/* ---------- Dialog (native <dialog>: focus trap, Esc, focus return) ---------- */
+const dlg=$('#dlg');
+const openDlg=html=>{dlg.innerHTML='<button class="ibtn x" type="button" data-close aria-label="Close dialog">&#10005;</button>'+html;dlg.showModal();(dlg.querySelector('input,select')||dlg.querySelector('[data-close]')).focus()};
+dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-close]'))dlg.close()});
+const joinForm=(title,sub)=>`<h3 id="dt">${title}</h3><p>${sub}</p><form class="demo"><label for="dn">Your name</label><input id="dn" name="name" required autocomplete="name"><label for="de">Email</label><input id="de" name="email" type="email" required autocomplete="email"><p class="note">Demo form: nothing is sent or stored.</p><button class="btn btn-p" type="submit">Confirm</button><p class="status" role="status"></p></form>`;
+document.addEventListener('submit',e=>{const f=e.target.closest('.demo');if(!f)return;e.preventDefault();
+ f.querySelector('.status').textContent=`Thanks, ${f.name.value.trim()}! This is a demo, so nothing was sent.`;f.reset()});
+$$('a[href="#join"]').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>$('#jn').focus({preventScroll:true}),600)));
+
+/* ---------- Projects ---------- */
+const projects=[
+{t:'CampusConnect',c:'Web',d:'A searchable noticeboard that keeps clubs, events and study groups in one feed.',tags:['HTML','CSS','JavaScript'],how:'A vanilla JS front end reads posts from a small Node.js API and filters them by tag.',code:"const feed = await fetch('/api/posts?tag=events')\n  .then(r => r.json());\nrender(feed.filter(p => p.upcoming));"},
+{t:'PlantPal',c:'Mobile',d:'Reminds you to water plants and tracks growth with a photo timeline.',tags:['Flutter','Dart','Firebase'],how:'Plant data lives in Firestore and the UI rebuilds from a live stream.',code:"StreamBuilder(\n  stream: plants.snapshots(),\n  builder: (ctx, snap) => PlantList(snap.data),\n);"},
+{t:'SignSense',c:'AI',d:'Recognises basic hand signs from a webcam and turns them into text.',tags:['Python','TensorFlow','OpenCV'],how:'Hand landmarks are extracted per frame and classified by a small neural network.',code:"landmarks = detector.process(frame)\nlabel = model.predict([landmarks]).argmax()\nprint(LABELS[label])"},
+{t:'CloudCanary',c:'Cloud',d:'A serverless uptime monitor that alerts the team chat when a site goes down.',tags:['GCP','Cloud Functions','Pub/Sub'],how:'A scheduler publishes URLs to Pub/Sub and a function checks each one.',code:"exports.check = async (msg) => {\n  const ok = await ping(msg.attributes.url);\n  if (!ok) await notify(msg.attributes.url);\n};"},
+{t:'StudyBuddy',c:'AI',d:'Turns a syllabus into a realistic weekly study plan using the Gemini API.',tags:['Gemini API','Python','Streamlit'],how:'The syllabus is sent to the model with your free hours, and the reply is shown as a calendar.',code:"plan = client.generate(\n  prompt=f'Plan {hours}h/week for: {syllabus}'\n)\nst.write(plan.text)"},
+{t:'EventHive',c:'Web',d:'RSVP dashboard with live capacity and calendar export for student chapters.',tags:['JavaScript','Canvas','ICS'],how:'RSVPs update counters in the browser, and each event can be exported as an .ics file.',code:"const left = event.capacity - rsvps.length;\nbadge.textContent = left > 0 ? left + ' seats' : 'Full';"}];
+const cats=['All',...new Set(projects.map(p=>p.c))];
+$('.filters').innerHTML=cats.map((c,i)=>`<button class="chip" type="button" aria-pressed="${i===0}" data-cat="${c}">${c}</button>`).join('');
+$('#projGrid').innerHTML=projects.map((p,i)=>`<article class="card" data-cat="${p.c}"><img src="${art(...pal[p.c])}" alt="${p.t} project thumbnail" width="640" height="360" loading="lazy"><div class="cb"><h3>${p.t}</h3><p>${p.d}</p><div class="tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div><div class="row"><button class="btn btn-o btn-s" type="button" data-inspect="${i}">Inspect tech</button></div></div></article>`).join('');
+$('.filters').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+ $$('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));let n=0;
+ $$('#projGrid .card').forEach(c=>{const show=b.dataset.cat==='All'||c.dataset.cat===b.dataset.cat;c.hidden=!show;n+=show});$('#noProj').hidden=n>0});
+
+/* ---------- Events (dates are relative to today so the demo never goes stale) ---------- */
+const evs=[
+{id:'flutter-workshop',t:'Flutter Forward Workshop',d:12,type:'Workshop',v:'Innovation Lab, Main Campus',desc:'Build and run your first Flutter app in two hours. Laptops and a beginner track provided.',c:'Mobile',g:'Flutter'},
+{id:'gemini-study-jam',t:'AI Study Jam: Build with Gemini',d:26,type:'Study jam',v:'Online on Google Meet',desc:'Follow guided labs to build a small AI assistant, then demo it to the group.',c:'AI',g:'Gemini'},
+{id:'cloud-hack-night',t:'Cloud Hack Night',d:40,type:'Hackathon',v:'Seminar Hall B',desc:'Six hours, small teams and one challenge: deploy something useful on the cloud.',c:'Cloud',g:'Hack'},
+{id:'web-perf-talk',t:'Web Performance Clinic',d:-21,type:'Talk and clinic',v:'Auditorium 2',desc:'We audited member sites live and fixed the biggest speed problems together.',c:'Web',g:'Speed'}
+].map(e=>{const s=new Date();s.setDate(s.getDate()+e.d);s.setHours(18,0,0,0);return{...e,s,end:new Date(+s+2*36e5)}});
+const fmtD=d=>d.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'})+', '+d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+const stamp=d=>d.toISOString().replace(/[-:]|\.\d{3}/g,'');
+const esc=s=>s.replace(/([,;])/g,'\\$1');
+const gcal=e=>`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(e.t)}&dates=${stamp(e.s)}/${stamp(e.end)}&details=${encodeURIComponent(e.desc)}&location=${encodeURIComponent(e.v)}`;
+function download(e){const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//DevCircle//Demo//EN','BEGIN:VEVENT',`UID:${e.id}@devcircle.example`,`DTSTAMP:${stamp(new Date())}`,`DTSTART:${stamp(e.s)}`,`DTEND:${stamp(e.end)}`,`SUMMARY:${esc(e.t)}`,`DESCRIPTION:${esc(e.desc)}`,`LOCATION:${esc(e.v)}`,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download=e.id+'.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+$('#evGrid').innerHTML=evs.map((e,i)=>{const past=e.d<0;return `<article class="card"><img src="${art(...pal[e.c].slice(0,2),e.g)}" alt="Poster for ${e.t}" width="640" height="360" loading="lazy"><div class="cb"><span class="tag" style="align-self:flex-start">${past?'Past event':e.type}</span><h3>${e.t}</h3><p class="meta"><time datetime="${e.s.toISOString()}">${fmtD(e.s)}</time><br>${past?e.type+', ':''}${e.v}</p><p>${e.desc}</p><div class="row">${past?`<button class="btn btn-o btn-s" type="button" data-info="${i}">Learn More</button>`:`<button class="btn btn-p btn-s" type="button" data-reg="${i}">Register</button><a class="btn btn-o btn-s" href="${gcal(e)}" target="_blank" rel="noopener">Google Calendar<span class="sr"> (opens in new tab)</span></a><button class="btn btn-o btn-s" type="button" data-ics="${i}">Download .ics</button>`}</div></div></article>`}).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+ if(D.inspect){const p=projects[D.inspect];openDlg(`<h3 id="dt">${p.t}</h3><p>${p.how}</p><div class="tags" style="margin-bottom:1rem">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div><pre><code>${p.code.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</code></pre>`)}
+ if(D.reg)openDlg(joinForm('Register: '+evs[D.reg].t,fmtD(evs[D.reg].s)+'. Demo registration.'));
+ if(D.info){const v=evs[D.info];openDlg(`<h3 id="dt">${v.t}</h3><p>${v.desc}</p><p>This event has finished. Join the community to hear about the next one.</p>`)}
+ if(D.ics)download(evs[D.ics])});
+const nextEv=evs.filter(e=>e.s>Date.now()).sort((a,b)=>a.s-b.s)[0];
+if(nextEv){const n=$('#next');n.hidden=false;
+ n.innerHTML=`<div><h3>Next up: ${nextEv.t}</h3><p>${fmtD(nextEv.s)}</p><p><a href="${gcal(nextEv)}" target="_blank" rel="noopener">Add to Google Calendar<span class="sr"> (opens in new tab)</span></a></p></div><div class="timer" role="timer" aria-label="Time until next event"><div><b id="cd-d">0</b><span>days</span></div><div><b id="cd-h">0</b><span>hours</span></div><div><b id="cd-m">0</b><span>minutes</span></div><div><b id="cd-s">0</b><span>seconds</span></div></div>`;
+ const tick=()=>{let t=Math.max(0,Math.floor((nextEv.s-Date.now())/1000));
+  [['d',86400],['h',3600],['m',60],['s',1]].forEach(([k,u])=>{$('#cd-'+k).textContent=Math.floor(t/u);t%=u})};
+ tick();setInterval(tick,1000)}
+
+/* ---------- Animated counters (final values already in HTML) ---------- */
+if(!reduce){const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);
+ const el=e.target,end=+el.dataset.n,t0=performance.now();
+ const step=t=>{const p=Math.min((t-t0)/1200,1);el.textContent=Math.round(end*(1-Math.pow(1-p,3))).toLocaleString();if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
+ $$('[data-n]').forEach(el=>co.observe(el))}
+
+/* ---------- Shared helpers for Brick Bot and Brick Quest ---------- */
+const state={field:store.get('field')};
+function go(href,filter){if(filter){const b=$(`.chip[data-cat="${filter}"]`);if(b)b.click()}
+ const t=$(href);if(t)t.scrollIntoView({behavior:reduce?'auto':'smooth'})}
+
+/* ---------- Brick Quest game ---------- */
+const F={Web:{c:'#0055BF',t:'#fff',d:'You love turning ideas into things people can see and click.'},Mobile:{c:'#237841',t:'#fff',d:'You like putting something useful in everyone\u2019s pocket.'},AI:{c:'#D01012',t:'#fff',d:'You enjoy teaching machines and spotting patterns in data.'},Cloud:{c:'#FFD500',t:'#1b1b1b',d:'You like building the systems that keep everything running.'}};
+const R=[
+{q:'Pick a Saturday build.',o:[['Web','A website for my friends\u2019 club'],['Mobile','An app for my phone'],['AI','A bot that answers questions'],['Cloud','A system that never goes down']]},
+{q:'What is on your desk?',o:[['Web','Browser dev tools'],['Mobile','A phone emulator'],['AI','A notebook full of data'],['Cloud','A terminal and live dashboards']]},
+{q:'What feels like a win?',o:[['Web','A pixel-perfect page'],['Mobile','A smooth app in my hand'],['AI','A model that guessed right'],['Cloud','A deploy with zero downtime']]},
+{q:'Choose a superpower.',o:[['Web','Make anything look amazing'],['Mobile','Put apps in every pocket'],['AI','Teach machines to learn'],['Cloud','Scale to millions of users']]},
+{q:'Your dream team role?',o:[['Web','Front-end builder'],['Mobile','App builder'],['AI','Data and model tinkerer'],['Cloud','Infrastructure wizard']]},
+{q:'Pick a mini mission.',o:[['Web','Animate a landing page'],['Mobile','Add a camera feature'],['AI','Summarise text with an LLM'],['Cloud','Auto-deploy on every push']]}];
+let qi=0,picks=[];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function renderQuest(focus){const m=$('#qMain');
+ if(qi<R.length){const r=R[qi];
+  m.innerHTML=`<p class="rd">Round ${qi+1} of ${R.length}</p><h3 id="qh" tabindex="-1">${r.q}</h3><div class="opts">${shuffle(r.o).map(x=>`<button type="button" class="opt" data-f="${x[0]}">${x[1]}</button>`).join('')}</div>`}
+ else{const cnt={};picks.forEach(f=>cnt[f]=(cnt[f]||0)+1);const mx=Math.max(...Object.values(cnt));
+  const f=[...picks].reverse().find(x=>cnt[x]===mx);state.field=f;store.set('field',f);
+  const pr=projects.find(x=>x.c===f),ev=evs.find(e=>e.c===f&&e.d>0);
+  m.innerHTML=`<p class="rd">Quest complete</p><h3 id="qh" tabindex="-1">You are a ${f} builder!</h3><p>${F[f].d}</p><div>${Object.keys(F).map(k=>`<div class="bar-r"><span>${k}</span><span class="blks">${('<i style="background:'+F[k].c+'"></i>').repeat(cnt[k]||0)}</span></div>`).join('')}</div><p>Start with <b>${pr.t}</b>${ev?`, then join <b>${ev.t}</b> on ${fmtD(ev.s)}`:''}.</p><div class="row"><button type="button" class="btn btn-p btn-s" data-a="proj">Show ${f} projects</button><button type="button" class="btn btn-o btn-s" data-a="bot">Ask Mentor Bot</button><button type="button" class="btn btn-o btn-s" data-a="again">Play again</button></div>`}
+ if(focus)$('#qh').focus({preventScroll:true})}
+function addBrick(f){const b=document.createElement('div');b.className='tb';b.textContent=f;
+ b.style.cssText=`background:${F[f].c};color:${F[f].t};margin-left:${(picks.length%3-1)*16}px`;$('#tower').append(b);
+ $('#tower').setAttribute('aria-label',`Your tower has ${picks.length} brick${picks.length>1?'s':''}`)}
+$('#qMain').addEventListener('click',e=>{const o=e.target.closest('.opt'),a=e.target.closest('[data-a]');
+ if(o){picks.push(o.dataset.f);addBrick(o.dataset.f);qi++;renderQuest(true)}
+ if(a){const k=a.dataset.a;if(k==='proj')go('#projects',state.field);if(k==='bot')botAsk('mentor',state.field+' path');
+  if(k==='again'){qi=0;picks=[];$('#tower').innerHTML='';$('#tower').setAttribute('aria-label','Your tower is empty');renderQuest(true)}}});
+
+/* ---------- Brick Bot: three rule-based helpers, routed by keywords ---------- */
+const AG={
+guide:{label:'Guide',hi:'Hi! I am Brick Bot. Ask me how to join, find events or browse projects.',fb:'I can help with joining, events, projects and contact details. Try one of the buttons below.',
+chips:['How do I join?','What events are coming?','Is it free?','I am a beginner'],I:[
+['join signup member membership register','Joining is free. Fill in the short form near the bottom of the page. It is a demo form, so nothing is sent.','#join','Open the join form'],
+['event events workshop hackathon calendar when','Upcoming: Flutter Forward Workshop, AI Study Jam and Cloud Hack Night. Each card has Register, Google Calendar and .ics buttons.','#events','See events'],
+['project projects portfolio contribute','Browse six member projects, filter by field and tap Inspect tech for the stack and a code sample.','#projects','See projects'],
+['free cost fee price pay','Everything is free for members: workshops, lab nights and events.'],
+['beginner beginners new experience','Beginners are welcome. Every workshop has a beginner track. Play Brick Quest to find a field that suits you.','#quest','Play Brick Quest'],
+['contact email phone reach address','The footer lists demo contact details. For real questions, use the join form and say what you need.','#contact','Open contact'],
+['dark theme colour color light mode','Use the moon button in the header for dark mode and the round colour button to change the accent colour.'],
+['game play quiz interest field fun','Brick Quest is a six-round game that finds your field of interest and builds a brick tower as you play.','#quest','Play Brick Quest'],
+['ai lab idea','The AI Lab builds a starter project idea from three bricks: problem area, AI tool and audience.','#ailab','Open AI Lab']]},
+mentor:{label:'Mentor',hi:'Tell me a field you like and I will suggest a learning path.',fb:'Tell me a field (web, mobile, AI or cloud), or play Brick Quest to find yours.',
+chips:['Web path','Mobile path','AI path','Cloud path'],I:[
+['web html css javascript frontend website','Web path: learn HTML and CSS, add JavaScript, then build a small site and put it online. CampusConnect and EventHive are good projects to join.','#projects','Show web projects','Web'],
+['mobile app flutter android ios','Mobile path: learn Dart basics, build a to-do app in Flutter, then add Firebase. The Flutter workshop is your first event.','#projects','Show mobile projects','Mobile'],
+['ai ml machine learning gemini data model chatbot','AI path: learn Python, run a Colab notebook, then build something small with the Gemini API. The AI Lab idea builder can give you a starter idea.','#ailab','Open AI Lab'],
+['cloud devops gcp server docker','Cloud path: learn Linux basics and containers, then deploy a small app on Google Cloud. Cloud Hack Night is the best first event.','#events','See events'],
+['career job internship placement resume portfolio','Build two or three small projects, put them on GitHub with clear READMEs, and share them here. Mentors review portfolios at lab night.','#projects','Browse projects'],
+['start begin confused lost interest','Not sure yet? Play Brick Quest. It takes two minutes and points you to a field.','#quest','Play Brick Quest']]},
+fixer:{label:'Fixer',hi:'Describe your problem, such as a CSS, Git or deploy issue, and I will suggest a fix.',fb:'I do not have a ready answer for that. Describe it with the exact error message and what you already tried, then ask at the next lab night.',
+chips:['CSS will not centre','Git merge conflict','Page scrolls sideways','Deploy my site'],I:[
+['center centre align flex grid','To centre something both ways, set display:grid and place-items:center on its parent.'],
+['git merge conflict','In each conflicted file keep the lines you want, delete the <<<<<<<, ======= and >>>>>>> markers, then run git add and git commit.'],
+['cors blocked fetch','A CORS error means the server did not allow your site\u2019s origin. Send the Access-Control-Allow-Origin header from the server, or call the API through your own backend.'],
+['pip python module import venv','Create a virtual environment with python -m venv .venv, activate it, then pip install the missing package.'],
+['deploy vercel netlify pages hosting live','Push your code to GitHub, connect the repo to Netlify, Vercel or GitHub Pages, and open the live link on your phone before the deadline.'],
+['responsive overflow scroll horizontal sideways','Look for a fixed width wider than the screen. Use max-width:100%, flex-wrap and grid auto-fit, and test at 320px in DevTools.'],
+['error bug crash broken undefined','Read the first line of the error, find the file and line, and reproduce it with the smallest code you can. Log values just before the failure.'],
+['key secret token env password','Never commit keys to GitHub. Keep them in an .env file, add it to .gitignore, and rotate any key that was exposed.']]}};
+const bot=$('#bot'),botBtn=$('#botBtn'),blog=$('#botLog'),seen=new Set();let agent='guide';
+const words=t=>t.toLowerCase().match(/[a-z0-9+#.]+/g)||[];
+function match(k,txt){const W=words(txt),low=txt.toLowerCase();let best=null,bs=0;
+ for(const it of AG[k].I){const sc=it[0].split(' ').filter(w=>W.includes(w)||(w.length>4&&low.includes(w))).length;if(sc>bs){bs=sc;best=it}}return best}
+function say(t,who='b',act){const d=document.createElement('div');d.className='msg '+who;d.textContent=t;
+ if(act){const b=document.createElement('button');b.type='button';b.className='btn btn-p btn-s';b.textContent=act[1];
+  b.onclick=()=>{go(act[0],act[2]);if(innerWidth<700)setBot(false)};d.append(b)}
+ blog.append(d);blog.scrollTop=blog.scrollHeight}
+const hi=k=>k==='mentor'&&state.field?`Your Brick Quest result was ${state.field}. Ask for a ${state.field} path or try another field.`:AG[k].hi;
+function setAgent(k,quiet){agent=k;$$('#botTabs .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===k));
+ $('#botChips').innerHTML=AG[k].chips.map(c=>`<button type="button" class="chip" data-q="${c}">${c}</button>`).join('');
+ if(!seen.has(k)){seen.add(k);if(!quiet)say(hi(k))}}
+function ask(txt){txt=txt.trim();if(!txt)return;say(txt,'u');
+ setTimeout(()=>{let hit=null,key=agent;for(const k of [agent,...Object.keys(AG).filter(x=>x!==agent)]){const it=match(k,txt);if(it){hit=it;key=k;break}}
+  if(!hit)return say(AG[agent].fb);
+  if(key!==agent){setAgent(key,true);say('That sounds like a job for the '+AG[key].label+' helper.')}
+  say(hit[1],'b',hit[2]&&[hit[2],hit[3],hit[4]])},350)}
+function setBot(o){bot.hidden=!o;botBtn.setAttribute('aria-expanded',o);if(o){setAgent(agent);$('#botIn').focus()}}
+function botAsk(k,txt){setBot(true);setAgent(k);ask(txt)}
+$('#botTabs').innerHTML=Object.entries(AG).map(([k,a])=>`<button type="button" class="chip" data-k="${k}" aria-pressed="false">${a.label}</button>`).join('');
+botBtn.onclick=()=>setBot(bot.hidden);$('#botX').onclick=()=>{setBot(false);botBtn.focus()};
+bot.addEventListener('keydown',e=>{if(e.key==='Escape'){setBot(false);botBtn.focus()}});
+bot.addEventListener('click',e=>{const t=e.target.closest('[data-k]'),q=e.target.closest('[data-q]');
+ if(t){setAgent(t.dataset.k)}if(q)ask(q.dataset.q)});
+$('#botF').addEventListener('submit',e=>{e.preventDefault();const i=$('#botIn');ask(i.value);i.value=''});
+renderQuest(false);
+
+/* ---------- AI Lab idea builder ---------- */
+(()=>{const D=['Campus life','Health and wellbeing','Farming','Accessibility','Climate'],
+T=[['Image classifier','Collect 100 labelled photos for each class.'],['Chatbot built on the Gemini API','Write a system prompt and test it with 10 real questions.'],['Recommendation engine','List the items and ratings you can collect.'],['Speech-to-text helper','Record 20 short audio clips to test with.']],
+A=['first-year students','local shop owners','senior citizens','school kids'];
+const fill=(id,arr)=>{$('#'+id).innerHTML=arr.map((v,i)=>`<option value="${i}">${v}</option>`).join('')};
+fill('lDom',D);fill('lTool',T.map(t=>t[0]));fill('lAud',A);
+$('#labForm').addEventListener('submit',e=>{e.preventDefault();const t=T[$('#lTool').value];
+ $('#labOut').innerHTML=`<h3>${t[0]} for ${A[$('#lAud').value]}</h3><p>Focus area: ${D[$('#lDom').value]}.</p><ol><li>${t[1]}</li><li>Prototype it in a Colab notebook.</li><li>Wrap it in a simple web page and demo it at lab night.</li></ol>`})})();
+
+/* ---------- Hero node network (pauses off-screen, off for reduced motion) ---------- */
+(()=>{const c=$('#net'),x=c.getContext('2d'),hero=$('#home');if(!x||reduce)return;
+ const cols=['#0055BF','#D01012','#FFD500','#237841'],m={x:-999,y:-999};let w,h,p=[],on=true,raf=0;
+ const size=()=>{const d=devicePixelRatio||1;w=hero.clientWidth;h=hero.clientHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);
+  p=Array.from({length:Math.min(70,Math.floor(w*h/15000))},(_,i)=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.5,vy:(Math.random()-.5)*.5,c:cols[i%4]}))};
+ const loop=()=>{raf=0;if(!on||document.hidden)return;x.clearRect(0,0,w,h);
+  for(const a of p){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>w)a.vx*=-1;if(a.y<0||a.y>h)a.vy*=-1;
+   for(const b of [...p,m]){const dx=a.x-b.x,dy=a.y-b.y,q=dx*dx+dy*dy,r=b===m?160:110;
+    if(q<r*r&&a!==b){x.globalAlpha=(1-Math.sqrt(q)/r)*.35;x.strokeStyle=a.c;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+   x.globalAlpha=.8;x.fillStyle=a.c;x.beginPath();x.arc(a.x,a.y,4,0,7);x.fill()}
+  raf=requestAnimationFrame(loop)};
+ const go=()=>{if(!raf)raf=requestAnimationFrame(loop)};
+ hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top});
+ hero.addEventListener('pointerleave',()=>{m.x=m.y=-999});
+ new IntersectionObserver(([e])=>{on=e.isIntersecting;go()}).observe(hero);
+ document.addEventListener('visibilitychange',go);addEventListener('resize',size);size();go()})();
+</script>
+</body>
+</html>
